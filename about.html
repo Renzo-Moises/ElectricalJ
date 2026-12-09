@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — About us + FAQ
+       FAQ accordion and search handled by js/about.js using EJ.faqs. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us &amp; FAQ | Electrical J</title>
+  <meta name="description" content="Electrical J is a family-run electrical and handyman business serving London since 2022.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/about.js" defer></script>
+</head>
+
+<body data-page="about">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <nav class="container" style="padding:1rem 0">
+      <a href="index.html">Home</a> · <a href="services.html">Services</a> ·
+      <a href="gallery.html">Our work</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a>
+    </nav>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--about">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">About</li>
+        </ol>
+        <h1>Who are we?</h1>
+        <p>A family business of electricians and handymen, new to the trade name but not to the tools.</p>
+      </div>
+    </section>
+
+    <!-- ===================== STORY ===================== -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h2>About us</h2>
+          <p>
+            We are a group of professionals with the skills and knowledge to carry out electrical
+            and handyman work safely and to a high standard. We are a family business: new, ambitious,
+            and building our name one job at a time.
+          </p>
+          <p>
+            We operate all over London and run a 24/7 emergency service for when things can't wait.
+          </p>
+
+          <!-- Simple timeline. Dates after 2022 are placeholders to be
+               updated with the client's real milestones. -->
+          <ol class="timeline" style="margin-top: 2rem">
+            <li><strong>2022</strong>Electrical J founded in London.</li>
+            <li><strong>2023</strong>Handyman services added alongside electrical work.</li>
+            <li><strong>Today</strong>Covering every London borough, with online quotes and booking.</li>
+          </ol>
+        </div>
+        <div class="split__media reveal">
+          <img src="images/electrical-installation.jpg" alt="Electrician testing a distribution board with a multimeter" loading="lazy" width="815" height="611">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PURPOSE + VALUES ===================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our purpose</span>
+          <h2>Why we do it</h2>
+          <p class="muted">
+            To help everyone who doesn't have the skills, the tools or the time to carry out
+            electrical repairs, installations and handyman jobs themselves.
+          </p>
+        </div>
+
+        <div class="grid grid--4">
+          <div class="value-card reveal">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <h3>Safety first</h3>
+            <p>Every electrical job is tested before we leave, and certified where required.</p>
+          </div>
+          <div class="value-card reveal">
+            <i class="fa-solid fa-sterling-sign" aria-hidden="true"></i>
+            <h3>Honest pricing</h3>
+            <p>Estimates up front, and the final price is agreed before work starts.</p>
+          </div>
+          <div class="value-card reveal">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <h3>On time</h3>
+            <p>One-hour arrival windows, and a call ahead if anything changes.</p>
+          </div>
+          <div class="value-card reveal">
+            <i class="fa-solid fa-broom" aria-hidden="true"></i>
+            <h3>Tidy work</h3>
+            <p>Dust sheets down, and we clean up after ourselves every time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEAM =====================
+         Initials avatars are placeholders until real photos are provided
+         (replace .avatar with an <img> when available). -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The team</span>
+          <h2>Who you'll meet</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="team-card reveal">
+            <div class="avatar" aria-hidden="true">J</div>
+            <h3>Jeff</h3>
+            <p class="team-card__role">Founder &amp; lead electrician</p>
+            <p class="muted small mb-0">Handles electrical installations, fault finding and safety checks.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="avatar" aria-hidden="true">?</div>
+            <h3>Team member</h3>
+            <p class="team-card__role">Handyman</p>
+            <p class="muted small mb-0">Doors, flooring, assembly and general repairs. Name and photo to be added.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="avatar" aria-hidden="true">?</div>
+            <h3>Team member</h3>
+            <p class="team-card__role">Office &amp; bookings</p>
+            <p class="muted small mb-0">Answers calls, confirms bookings and sends quotes. Name and photo to be added.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-tools">
+          <div class="search-input">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label for="faq-search" class="sr-only">Search questions</label>
+            <input type="search" id="faq-search" placeholder="Search questions, e.g. 'emergency'" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="accordion" id="faq-list"></div>
+        <p class="text-center muted" id="faq-empty" hidden>
+          No questions match. <a href="contact.html">Ask us directly</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

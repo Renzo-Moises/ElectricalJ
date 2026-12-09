@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — Gallery of past jobs
+       Grid, filters and lightbox handled by js/gallery.js using EJ.gallery. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Work | Electrical J</title>
+  <meta name="description" content="Photos of electrical and handyman jobs completed by Electrical J across London.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+
+<body data-page="gallery">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <p class="container" style="padding:1rem 0">The gallery needs JavaScript to display.</p>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--gallery">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Our work</li>
+        </ol>
+        <h1>Our work</h1>
+        <p>A selection of recent jobs around London. Click any photo to view it full size.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="gallery-filters" role="group" aria-label="Filter by category"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox dialog. Hidden until an image is opened.
+       role="dialog" + aria-modal tell screen readers the rest of the page is
+       inactive; gallery.js traps focus inside while it is open. -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox__btn lightbox__close" data-lightbox="close" aria-label="Close">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__prev" data-lightbox="prev" aria-label="Previous photo">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn lightbox__next" data-lightbox="next" aria-label="Next photo">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

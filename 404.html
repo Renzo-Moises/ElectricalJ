@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — 404 page
+       Most static hosts (GitHub Pages, Netlify) serve 404.html automatically
+       for missing URLs. Absolute paths would be needed if the site is served
+       from a sub-folder with nested URLs; relative paths work at the root. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found | Electrical J</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+
+<body data-page="404">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="section error-page">
+      <div class="container">
+        <p class="error-page__code" aria-hidden="true">4<i class="fa-solid fa-bolt"></i>4</p>
+        <h1>Looks like a blown fuse</h1>
+        <p class="muted">The page you're looking for doesn't exist or has moved.</p>
+        <p>
+          <a href="index.html" class="btn btn--primary">Back to homepage</a>
+          <a href="services.html" class="btn btn--ghost">Browse services</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

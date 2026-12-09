@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — Online booking
+       Availability is simulated in js/booking.js (no backend). Bookings are
+       saved in localStorage so the "Your bookings" list survives reloads. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Visit | Electrical J</title>
+  <meta name="description" content="Pick a day and time for an Electrical J visit anywhere in London.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+
+<body data-page="booking">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <p class="container" style="padding:1rem 0">Online booking needs JavaScript. Please call 07867 861533 to book.</p>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--booking">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Book a visit</li>
+        </ol>
+        <h1>Book a visit</h1>
+        <p>Pick a day and a one-hour arrival window. We'll confirm by phone or email within working hours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 900px">
+
+        <!-- Progress indicator, updated by booking.js (is-done / is-current). -->
+        <ol class="booking-progress" id="booking-progress" aria-label="Booking progress">
+          <li data-step="1">Choose a day</li>
+          <li data-step="2">Choose a time</li>
+          <li data-step="3">Your details</li>
+        </ol>
+
+        <!-- Emergency notice: online booking is for planned work only. -->
+        <div class="notice notice--warning" style="margin-bottom: 1.5rem">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <p>Emergency? Don't wait for a slot. Call <a href="tel:+447867861533"><strong>07867 861533</strong></a>, 24/7.</p>
+        </div>
+
+        <!-- ---------- Step 1: day ---------- -->
+        <div class="card">
+          <h2 class="card__title"><span class="step-number">1</span> Choose a day</h2>
+          <div class="calendar" id="booking-calendar" role="group" aria-label="Available days"></div>
+          <div class="legend" aria-hidden="true">
+            <span>Available</span>
+            <span class="legend--selected">Selected</span>
+            <span class="legend--taken">Closed / fully booked</span>
+          </div>
+        </div>
+
+        <!-- ---------- Step 2: time ---------- -->
+        <div class="card" id="slots-card">
+          <h2 class="card__title"><span class="step-number">2</span> Choose an arrival time</h2>
+          <p class="muted" id="slots-heading">Select a day first.</p>
+          <div class="slots" id="booking-slots" role="group" aria-labelledby="slots-heading"></div>
+        </div>
+
+        <!-- ---------- Step 3: details ----------
+             The fieldset stays disabled until a slot is chosen. -->
+        <div class="card" id="details-card">
+          <h2 class="card__title"><span class="step-number">3</span> Your details</h2>
+
+          <div class="booking-selection" id="booking-selection" hidden>
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span id="booking-selection-text"></span>
+          </div>
+
+          <form id="booking-form" novalidate>
+            <fieldset id="booking-fieldset" disabled>
+              <legend class="sr-only">Contact and job details</legend>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="b-name">Full name</label>
+                  <input type="text" id="b-name" name="name" autocomplete="name"
+                         data-rules="required|min:2" data-label="Name">
+                  <p class="field__error" id="b-name-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="b-phone">Phone</label>
+                  <input type="tel" id="b-phone" name="phone" autocomplete="tel"
+                         data-rules="required|phone" data-label="Phone">
+                  <p class="field__error" id="b-phone-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="b-email">Email</label>
+                  <input type="email" id="b-email" name="email" autocomplete="email"
+                         data-rules="required|email" data-label="Email">
+                  <p class="field__error" id="b-email-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="b-postcode">Job postcode</label>
+                  <input type="text" id="b-postcode" name="postcode" autocomplete="postal-code"
+                         maxlength="8" style="text-transform: uppercase"
+                         data-rules="required|postcode|inArea" data-label="Postcode">
+                  <p class="field__error" id="b-postcode-error"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="b-type">Type of job</label>
+                  <!-- Options filled from EJ.categories by booking.js -->
+                  <select id="b-type" name="type" data-rules="required" data-label="Type of job"></select>
+                  <p class="field__error" id="b-type-error"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="b-notes">Anything we should know? <span class="optional">(optional)</span></label>
+                  <textarea id="b-notes" name="notes" rows="4" maxlength="600"
+                            placeholder="e.g. parking details, which room, what's not working"
+                            data-rules="max:600" data-label="Notes"></textarea>
+                  <p class="field__error" id="b-notes-error"></p>
+                </div>
+
+                <!-- Only shown when the quote basket has items. -->
+                <div class="field field--full" id="attach-quote-field" hidden>
+                  <label class="checkbox">
+                    <input type="checkbox" id="b-attach-quote" checked>
+                    <span id="attach-quote-text">Attach my current quote</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--accent">
+                <i class="fa-solid fa-check" aria-hidden="true"></i> Confirm booking
+              </button>
+            </fieldset>
+          </form>
+        </div>
+
+        <!-- Confirmation panel (replaces nothing, just appears). -->
+        <div class="card" id="booking-confirmation" hidden tabindex="-1">
+          <div class="success-panel">
+            <div class="success-panel__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+            <h2>Booking requested</h2>
+            <p id="confirmation-text"></p>
+            <button type="button" class="btn btn--primary" id="confirmation-ics">
+              <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> Add to calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- ---------- Saved bookings ---------- -->
+        <div class="card">
+          <h2 class="card__title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Your bookings</h2>
+          <ul class="bookings-list" id="my-bookings"></ul>
+          <p class="muted mb-0" id="no-bookings">You have no upcoming bookings on this device.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

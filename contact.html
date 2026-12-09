@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — Contact
+       Form validation and (simulated) submission in js/contact.js.
+       Validation rules are declared on each input with data-rules
+       (see EJ.forms in main.js). -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Electrical J</title>
+  <meta name="description" content="Call, WhatsApp, email or send a message to Electrical J. 24/7 emergency line across London.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+
+<body data-page="contact">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <nav class="container" style="padding:1rem 0">
+      <a href="index.html">Home</a> · <a href="services.html">Services</a> ·
+      <a href="gallery.html">Our work</a> · <a href="about.html">About</a>
+    </nav>
+    <p class="container">Call 07867 861533 or email electricalJV@gmail.com.</p>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--contact">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Contact</li>
+        </ol>
+        <h1>Let us help. Contact us</h1>
+        <p>Questions, quotes or feedback: we'd love to hear from you. We usually reply within a few working hours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+
+        <!-- ---------- Left column: direct contact ---------- -->
+        <aside>
+          <div class="contact-methods">
+            <a class="contact-method" href="tel:+447867861533">
+              <span class="contact-method__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+              <span><small>Call us (24/7 for emergencies)</small><strong>07867 861533</strong></span>
+            </a>
+            <a class="contact-method contact-method--whatsapp" href="https://wa.me/447867861535" target="_blank" rel="noopener">
+              <span class="contact-method__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+              <span><small>WhatsApp, photos welcome</small><strong>07867 861535</strong></span>
+            </a>
+            <a class="contact-method" href="mailto:electricalJV@gmail.com">
+              <span class="contact-method__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+              <span><small>Email</small><strong>electricalJV@gmail.com</strong></span>
+            </a>
+            <div class="contact-method">
+              <span class="contact-method__icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+              <span><small>Office hours</small><strong data-open-status>Checking…</strong></span>
+            </div>
+          </div>
+
+          <!-- Map placeholder. To embed a real map, replace this block with an
+               OpenStreetMap or Google Maps <iframe> (loading="lazy",
+               title="Map of our service area"). -->
+          <div class="map-placeholder" style="margin-top: 1rem">
+            <div>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <p class="mb-0"><strong>Service area: all of Greater London</strong></p>
+              <p class="small mb-0">Map embed placeholder</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ---------- Right column: form ---------- -->
+        <div class="card">
+          <div id="contact-form-wrap">
+            <h2 class="card__title">Send us a message</h2>
+
+            <!-- Shown when the visitor arrives from the quote calculator. -->
+            <div class="notice notice--success" id="quote-attached" hidden style="margin-bottom: 1.25rem">
+              <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+              <p id="quote-attached-text"></p>
+            </div>
+
+            <!-- novalidate turns off the browser's own bubbles so the custom
+                 inline errors are used instead. -->
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="c-name">Your name</label>
+                  <input type="text" id="c-name" name="name" autocomplete="name"
+                         data-rules="required|min:2|max:80" data-label="Name">
+                  <p class="field__error" id="c-name-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="c-email">Email address</label>
+                  <input type="email" id="c-email" name="email" autocomplete="email"
+                         data-rules="required|email" data-label="Email">
+                  <p class="field__error" id="c-email-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="c-phone">Phone <span class="optional">(optional)</span></label>
+                  <input type="tel" id="c-phone" name="phone" autocomplete="tel"
+                         data-rules="phone" data-label="Phone">
+                  <p class="field__error" id="c-phone-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="c-postcode">Postcode <span class="optional">(optional)</span></label>
+                  <input type="text" id="c-postcode" name="postcode" autocomplete="postal-code"
+                         maxlength="8" style="text-transform: uppercase"
+                         data-rules="postcode" data-label="Postcode">
+                  <p class="field__error" id="c-postcode-error"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="c-subject">What is it about?</label>
+                  <!-- Options filled by contact.js -->
+                  <select id="c-subject" name="subject" data-rules="required" data-label="Subject"></select>
+                  <p class="field__error" id="c-subject-error"></p>
+                </div>
+
+                <fieldset class="field field--full">
+                  <legend>How should we reply?</legend>
+                  <div class="radio-cards radio-cards--inline">
+                    <label class="radio-card">
+                      <input type="radio" name="replyBy" value="email" checked>
+                      <div><strong>Email</strong></div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="replyBy" value="phone">
+                      <div><strong>Phone call</strong></div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="replyBy" value="whatsapp">
+                      <div><strong>WhatsApp</strong></div>
+                    </label>
+                  </div>
+                  <p class="field__error" id="c-reply-error"></p>
+                </fieldset>
+
+                <div class="field field--full">
+                  <label for="c-message">
+                    Message
+                    <span class="field__counter" id="c-counter" aria-live="polite">0 / 1000</span>
+                  </label>
+                  <textarea id="c-message" name="message" rows="6" maxlength="1000"
+                            placeholder="Tell us what you need help with…"
+                            data-rules="required|min:20|max:1000" data-label="Message"></textarea>
+                  <p class="field__error" id="c-message-error"></p>
+                </div>
+
+                <!-- Honeypot: hidden from people; bots that fill every field
+                     get silently ignored by contact.js. -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="c-website">Leave this field empty</label>
+                  <input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="field field--full">
+                  <label class="checkbox">
+                    <input type="checkbox" id="c-consent" name="consent" data-rules="checked" data-label="Consent">
+                    <span>I agree to Electrical J storing these details to reply to my enquiry.</span>
+                  </label>
+                  <p class="field__error" id="c-consent-error"></p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--accent" id="c-submit">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+              </button>
+            </form>
+          </div>
+
+          <!-- Success state, shown after a successful submit. -->
+          <div class="success-panel" id="contact-success" hidden tabindex="-1">
+            <div class="success-panel__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+            <h2>Message sent</h2>
+            <p id="contact-success-text"></p>
+            <button type="button" class="btn btn--ghost" id="contact-again">Send another message</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

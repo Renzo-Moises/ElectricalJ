@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — Quote calculator
+       Logic in js/quote.js. Basket shared with the services page through
+       localStorage (EJ.cart in main.js). -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instant Quote Calculator | Electrical J</title>
+  <meta name="description" content="Build an instant price estimate for electrical and handyman jobs in London, including travel, urgency and VAT.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/quote.js" defer></script>
+</head>
+
+<body data-page="quote">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <p class="container" style="padding:1rem 0">The quote calculator needs JavaScript. Please call 07867 861533 for a quote.</p>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--quote">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Get a quote</li>
+        </ol>
+        <h1>Instant price estimate</h1>
+        <p>Choose your jobs, tell us where and when, and see an estimate straight away. No sign-up needed.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container quote-layout">
+
+        <!-- Shown only when printing (see @media print in styles.css). -->
+        <div class="print-only">
+          <h2>Electrical J — Price estimate</h2>
+          <p>Phone 07867 861533 · electricalJV@gmail.com</p>
+        </div>
+
+        <div class="quote-main">
+
+          <!-- ---------- Step 1: jobs ---------- -->
+          <div class="card">
+            <h2 class="card__title"><span class="step-number">1</span> Choose your jobs</h2>
+
+            <form class="add-line-form no-print" id="add-line-form" novalidate>
+              <div class="field">
+                <label for="add-service">Service</label>
+                <!-- Options (grouped by category) are added by quote.js -->
+                <select id="add-service" required></select>
+              </div>
+              <div class="field">
+                <label for="add-qty" id="add-qty-label">Quantity</label>
+                <input type="number" id="add-qty" min="1" max="999" value="1" inputmode="numeric">
+              </div>
+              <button type="submit" class="btn btn--primary">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+              </button>
+            </form>
+
+            <ul class="quote-lines" id="quote-lines" aria-label="Jobs in your quote"></ul>
+
+            <div class="empty-state" id="quote-empty" style="margin-top: 1.5rem" hidden>
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+              <p class="mb-0">Your quote is empty. Add a job above or <a href="services.html">browse all services</a>.</p>
+            </div>
+          </div>
+
+          <!-- ---------- Step 2: details ---------- -->
+          <div class="card no-print">
+            <h2 class="card__title"><span class="step-number">2</span> Job details</h2>
+
+            <div class="field">
+              <label for="quote-postcode">Job postcode</label>
+              <input type="text" id="quote-postcode" placeholder="e.g. SE1 7PB" autocomplete="postal-code" maxlength="8" style="text-transform: uppercase">
+              <p class="field__hint zone-hint" id="quote-zone" aria-live="polite">Used to work out the travel and parking fee.</p>
+            </div>
+
+            <fieldset class="field">
+              <legend>When do you need us?</legend>
+              <!-- Radios rendered by quote.js from EJ.pricing.surcharges -->
+              <div class="radio-cards radio-cards--inline" id="urgency-options"></div>
+            </fieldset>
+
+            <label class="checkbox">
+              <input type="checkbox" id="quote-vat" checked>
+              <span>Show prices including VAT (20%)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ---------- Summary ---------- -->
+        <aside class="card quote-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="card__title">Your estimate</h2>
+          <p class="quote-ref">Reference: <span id="quote-ref">—</span></p>
+
+          <dl class="summary" id="summary-rows"></dl>
+
+          <div class="summary-total">
+            <span id="summary-total-label">Total</span>
+            <strong id="summary-total" aria-live="polite">£0.00</strong>
+          </div>
+
+          <p class="small muted" style="margin-top: 1rem">
+            Indicative estimate only. Materials are not included and the final price is
+            confirmed before work starts.
+          </p>
+
+          <div class="summary-actions no-print">
+            <button type="button" class="btn btn--accent btn--block" id="send-quote">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send to Electrical J
+            </button>
+            <a href="booking.html" class="btn btn--ghost btn--block">
+              <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a visit
+            </a>
+            <button type="button" class="btn btn--ghost btn--block" id="print-quote">
+              <i class="fa-solid fa-print" aria-hidden="true"></i> Print / save as PDF
+            </button>
+            <button type="button" class="btn btn--link" id="clear-quote">Clear quote</button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

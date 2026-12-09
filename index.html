@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- ======================================================================
+       Electrical J — Homepage
+       Shared structure on every page:
+         <header id="site-header">  filled by js/components.js
+         <main id="main">           page content
+         <footer id="site-footer">  filled by js/components.js
+       ====================================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electrical J | Electricians &amp; Handyman Services in London</title>
+  <meta name="description" content="Family-run electricians and handyman services across London. Repairs, installations, safety checks and a 24/7 emergency call-out. Get an instant estimate online.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+
+  <!-- Open Graph tags: control the preview card when the link is shared -->
+  <meta property="og:title" content="Electrical J | London Electricians &amp; Handyman">
+  <meta property="og:description" content="Repairs, installations and handyman jobs across London. 24/7 emergency line.">
+  <meta property="og:image" content="images/electrician-testing-wiring.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Poppins (body, kept from 2022) + Merriweather (headings).
+       preconnect starts the connection to Google Fonts early. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 (free) from cdnjs. Replaces the mix of FA 4.7 + personal
+       kit used in 2022, which loaded two icon sets. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Applies the saved / system colour theme before first paint, so dark mode
+       users don't see a white flash. Must stay inline and in <head>. -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) { /* storage unavailable: keep light theme */ }
+    })();
+  </script>
+
+  <!-- Scripts: `defer` downloads in parallel and runs them in order after the
+       HTML is parsed. Order matters: data -> utilities -> layout -> page. -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+
+<body data-page="home">
+
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Fallback navigation when JavaScript is disabled. -->
+  <noscript>
+    <nav class="container" style="padding:1rem 0">
+      <a href="index.html">Home</a> · <a href="services.html">Services</a> ·
+      <a href="gallery.html">Our work</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> · <a href="tel:+447867861533">Call 07867 861533</a>
+    </nav>
+  </noscript>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero hero--home">
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow" style="color: var(--accent)">London electricians &amp; handymen</span>
+          <h1>Need an electrician in London? <span class="highlight">You're in the right place.</span></h1>
+          <p class="hero__lead">
+            Repairs, new installations and everyday handyman jobs, done safely and tidily
+            by a family-run team. Get a price estimate online in under a minute.
+          </p>
+
+          <div class="hero__actions">
+            <a href="quote.html" class="btn btn--accent">
+              <i class="fa-solid fa-calculator" aria-hidden="true"></i> Get an instant estimate
+            </a>
+            <a href="booking.html" class="btn btn--light">
+              <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a visit
+            </a>
+          </div>
+
+          <ul class="hero__badges">
+            <li><i class="fa-solid fa-bolt" aria-hidden="true"></i>24/7 emergency call-outs</li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>All London boroughs</li>
+            <li><i class="fa-solid fa-sterling-sign" aria-hidden="true"></i>Clear prices up front</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATS =====================
+         data-count = target number animated by home.js.
+         data-count="services" is replaced with the live number of services
+         from data.js, so the figure never goes out of date. -->
+    <div class="container">
+      <div class="stats" aria-label="Electrical J in numbers">
+        <div class="stat">
+          <span class="stat__value"><span data-count="services">0</span>+</span>
+          <span class="stat__label">services offered</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span data-count="33">0</span></span>
+          <span class="stat__label">London boroughs covered</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span data-count="24">0</span>/7</span>
+          <span class="stat__label">emergency line</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span data-count="categories">0</span></span>
+          <span class="stat__label">trades under one roof</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CATEGORIES =====================
+         Cards rendered by home.js from EJ.categories. -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Services provided</h2>
+          <p class="muted">We provide a broad range of services to sort out any problem you may face, from a dead socket to a brand new boiler.</p>
+        </div>
+        <div class="grid grid--3" id="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== POPULAR SERVICES ===================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Most requested</span>
+          <h2>Popular jobs</h2>
+          <p class="muted">Add jobs to your quote basket and get a full estimate, including travel and VAT.</p>
+        </div>
+        <div class="grid grid--4" id="popular-grid"></div>
+        <p class="text-center" style="margin-top: 2rem">
+          <a href="services.html" class="btn btn--ghost">See all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS =====================
+         Step numbers are generated with a CSS counter (.step::before). -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From problem to fixed in four steps</h2>
+        </div>
+        <ol class="steps grid grid--4">
+          <li class="step reveal">
+            <span class="step__icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+            <h3>Get an estimate</h3>
+            <p>Pick your jobs in the quote calculator and see a price straight away.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+            <h3>Book a slot</h3>
+            <p>Choose a day and time that suits you from our live calendar.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+            <h3>We do the job</h3>
+            <p>We confirm the final price on site before any work starts.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__icon"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></span>
+            <h3>Pay &amp; certify</h3>
+            <p>Pay on completion and get a certificate for notifiable electrical work.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== POSTCODE CHECKER =====================
+         Handled by home.js using EJ.lookupZone() from main.js. -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="area-checker reveal">
+          <div>
+            <h2>Do we cover your area?</h2>
+            <p class="mb-0">We work across all of Greater London. Enter your postcode to check your area and see the travel fee that applies.</p>
+          </div>
+          <div>
+            <form class="area-checker__form" id="area-form" novalidate>
+              <label for="area-postcode" class="sr-only">Your postcode</label>
+              <input type="text" id="area-postcode" placeholder="e.g. SW11 1AA" autocomplete="postal-code" maxlength="8">
+              <button type="submit" class="btn btn--accent">Check</button>
+            </form>
+            <div class="area-result" id="area-result" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT TEASER ===================== -->
+    <section class="section">
+      <div class="container split">
+        <div class="split__media reveal">
+          <img src="images/electrician-working.jpg" alt="Electrician fitting a module inside a consumer unit" loading="lazy" width="640" height="426">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">About us</span>
+          <h2>A new, ambitious family business</h2>
+          <p>
+            Established in 2022, we are based in London and work throughout the capital.
+            We offer affordable, competitive rates and an emergency call-out service whenever you need it.
+          </p>
+          <ul class="checklist">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Electrical and handyman jobs in one visit</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Price agreed before any work starts</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tidy work, with dust sheets and clean-up included</li>
+          </ul>
+          <a href="about.html" class="btn btn--primary">More about us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>

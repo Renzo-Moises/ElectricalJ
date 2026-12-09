@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Electrical J — Services catalogue
+       Cards / table are rendered by js/services.js from EJ.services (data.js).
+       Head section is the same on every page; see index.html for notes. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services &amp; Prices | Electrical J</title>
+  <meta name="description" content="Electrical repairs, installations and handyman jobs in London, with indicative prices and durations.">
+  <meta name="author" content="Renzo Moises Piguave">
+  <meta name="theme-color" content="#1F3A66">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ej_theme'));
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/services.js" defer></script>
+</head>
+
+<body data-page="services">
+
+  <header id="site-header" class="site-header"></header>
+
+  <noscript>
+    <nav class="container" style="padding:1rem 0">
+      <a href="index.html">Home</a> · <a href="services.html">Services</a> ·
+      <a href="gallery.html">Our work</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="container">The service list needs JavaScript. Please call 07867 861533 for prices.</p>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--services">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Services</li>
+        </ol>
+        <h1>Need a hand? Let us handle it</h1>
+        <p>Browse every job we do, with typical durations and starting prices. Add jobs to your quote basket to get a full estimate.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- Toolbar: category tabs (filter), search, sort and view toggle.
+             The tabs use the ARIA tab pattern; arrow keys move between them. -->
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Service categories" id="service-tabs"></div>
+
+          <div class="toolbar__controls">
+            <div class="search-input">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label for="service-search" class="sr-only">Search services</label>
+              <input type="search" id="service-search" placeholder="Search services…" autocomplete="off">
+            </div>
+
+            <label for="service-sort" class="sr-only">Sort services</label>
+            <select id="service-sort" class="select-sm">
+              <option value="featured">Sort: featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Display as">
+              <button type="button" data-view="cards" aria-pressed="true" aria-label="Card view">
+                <i class="fa-solid fa-grip" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-view="table" aria-pressed="false" aria-label="Table view">
+                <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="results-count" id="service-count" role="status" aria-live="polite"></p>
+
+        <!-- Panel controlled by the tabs above; content swapped by services.js -->
+        <div id="service-results" role="tabpanel" aria-labelledby="tab-all"></div>
+
+        <div class="notice" style="margin-top: 2rem">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <p>
+            Prices are indicative starting prices, excluding VAT, materials and travel.
+            For any job not listed, <a href="contact.html">contact us</a> and we'll be happy to help.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+</body>
+</html>
